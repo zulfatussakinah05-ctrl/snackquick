@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick SNACKS | Food & Recipes</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS External -->
+  <link rel="stylesheet" href="snack.css">
+</head>
+<body>
+
+  <!-- [A] HEADER & MENU -->
+  <header class="navbar">
+    <div class="container navbar-isi">
+
+      <a href="#" class="logo">
+        Quick <span class="sorot">SNACKS</span>
+      </a>
+
+      <input type="checkbox" id="toggle-menu">
+      <label for="toggle-menu" class="hamburger">^_^</label>
+
+      <nav class="menu">
+        <ul class="menu-link">
+          <li><a href="#" class="aktif">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#various">Various</a></li>
+          <li><a href="#recipes" class="tombol tombol-garis">Recipe's</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- [/A] -->
+
+  <main>
+
+    <!-- [B] HERO -->
+    <section class="hero">
+
+      <div class="container hero-isi">
+
+        <!-- Tulisan sebelah kiri -->
+        <div class="hero-teks">
+
+          <h1>
+            When you are
+            <span class="sorot">Home Alone</span>
+            and Hungry?
+          </h1>
+
+          <p>
+            The Quick Snacks is the best website for exploring
+            new Snacks and Recipes of food and Smoothies.
+            It is very simple to see and the best way to find
+            new with the help of us.
+          </p>
+
+          <!-- Form pencarian -->
+          <form class="cari">
+            <input
+              type="text"
+              class="cari-input"
+              placeholder="Chicken Biryani"
+              aria-label="Cari makanan"
+            >
+
+            <button type="submit" class="cari-tombol" aria-label="Cari">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6"/>
+                <path d="M16 16l4 4"/>
+              </svg>
+            </button>
+          </form>
+
+          <p class="cari-cepat">
+            Quick Search:
+            <a href="#gallery">Burger, Sandwich, Salad</a>
+          </p>
+
+        </div>
+
+        <!-- Gambar makanan sebelah kanan -->
+        <div class="hero-gambar">
+
+          <div class="kapsul kapsul-salad">
+            <img src="gambar1.png" alt="Fresh Salad">
+            <span class="label label-salad">Salads</span>
+          </div>
+
+          <div class="kapsul kapsul-food">
+            <img src="gambar2.png" alt="Delicious Food">
+            <span class="label label-food">Foods</span>
+          </div>
+
+          <div class="kapsul kapsul-icecream">
+            <img src="gambar3.png" alt="Chocolate Ice Cream">
+            <span class="label label-icecream">Ice Cream</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- [/B] -->
+
+    <!-- [C] KATEGORI MAKANAN -->
+    <section class="kategori" id="gallery">
+        
+        <div class="container">
+
+        <div class="kategori-panel">
+
+          <button class="kategori-panah kiri" aria-label="Sebelumnya">
+            ❮
+          </button>
+
+          <div class="kategori-list">
+
+            <a href="#salad" class="kategori-item">
+              <img src="Ellipse 2.png" alt="Salad">
+              <h3>Salad</h3>
+            </a>
+
+            <a href="#rice" class="kategori-item">
+              <img src="Ellipse 3.png" alt="Rice">
+              <h3>Rice</h3>
+            </a>
+
+            <a href="#chips" class="kategori-item">
+              <img src="Ellipse 4.png" alt="Chips">
+              <h3>Chips</h3>
+            </a>
+
+            <a href="#burger" class="kategori-item">
+              <img src="Ellipse 5.png" alt="Burger">
+              <h3>Burger</h3>
+            </a>
+
+            <a href="#pizza" class="kategori-item">
+              <img src="Ellipse 6.png" alt="Pizza">
+              <h3>Pizza</h3>
+            </a>
+
+            <a href="#sandwich" class="kategori-item">
+              <img src="Ellipse 7.png" alt="Sandwich">
+              <h3>Sandwich</h3>
+            </a>
+
+          </div>
+
+          <button class="kategori-panah kanan" aria-label="Berikutnya">
+            ❯
+        </button>
+
+        </button>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- [/C] -->
+
+    <!-- [D] LAYANAN SPESIALIS -->
+     <section id="layanan" class="bagian">
+        <div class="container">
+            <h2 class="judul-bagian">Layanan Konsultasi Spesialis</h2>
+            
+            <div class="layanan-list">
+                
+                <article class="kartu">
+                    <div class="kartu-ikon"><img src="1.png" alt=""></div>
+                    <h3>Tes Covid-19</h3>
+                    <p>Tes PCR dan antigen yang cepat, hasil langsung dikirim ke ponsel Anda.</p>
+                </article>
+
+                <article class="kartu aktif">
+                    <div class="kartu-ikon"><img src="2.png" alt=""></div>
+                    <h3>Jantung &amp; Paru</h3>
+                    <p>Pemeriksaan dan pengobatan bersama dokter spesialis jantung dan paru berpengalaman.</p>
+                </article>
+
+                <article class="kartu">
+                    <div class="kartu-ikon"><img src="3.png" alt=""></div>
+                    <h3>Gizi &amp; Suplemen</h3>
+                    <p>Saran gizi dan suplemen yang disesuaikan dengan kebutuhan tubuh Anda.</p>
+                </article>
+
+                <article class="kartu">
+                    <div class="kartu-ikon"><img src="4.png" alt=""></div>
+                    <h3>Kesehatan Mental</h3>
+                    <p>Sesi pribadi bersama psikolog berlisensi, kapan pun Anda butuhkan.</p>
+                </article>
+
+        </div>
+    </div>
+</section>
+<!-- [/D] -->
+
+</main>
+
+</body>
+</html>
+
+    <!-- [D] ABOUT US -->
+    <section id="about" class="bagian">
+      <div class="container">
+        <h2 class="judul-bagian">About <span class="sorot">Us</span></h2>
+        <p>
+          Quick Snacks membantu Anda menemukan berbagai
+          makanan lezat, camilan, dan resep sederhana
+          untuk menemani waktu santai.
+        </p>
+      </div>
+    </section>
+    <!-- [/D] -->
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,499 @@
+/* =================================================================
+   Quick SNACKS — Landing page resep, snack, dan smoothies
+   Proyek latihan CSS Dasar (P05) dan CSS Layout (P06)
+
+   Cara membaca file ini:
+   - File disusun per BAGIAN halaman: [0] Reset, [1] Dasar,
+     [A] Header & Menu, [B] Hero.
+   - Setiap bagian ditulis "mobile first": gaya untuk ponsel dulu,
+     lalu @media (min-width: ...) untuk layar yang lebih lebar.
+   - Breakpoint: 768px (tablet) dan 1024px (desktop).
+   - Ukuran desktop mengikuti desain Figma lebar 1440px.
+
+   Palet warna:
+   Hijau latar #d9f7a1   Oranye #ff9f1a   Emas #f8c53a
+   Abu tua #3a4f5c       Mawar #c88f84    Teks isi #4a4a3d
+   ================================================================= */
+
+/* ==== [0] RESET ==== */
+/* Reset ditaruh di @layer agar mudah dikalahkan oleh aturan di bawahnya.
+   Aturan di luar layer selalu lebih kuat daripada aturan di dalam layer. */
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;          /* width sudah termasuk padding + border */
+  }
+  body, h1, h2, h3, h4, p, ul, figure, blockquote {
+    margin: 0;                       /* hapus margin bawaan browser */
+  }
+  ul {
+    padding: 0;
+    list-style: none;                /* hapus bullet bawaan */
+  }
+  img {
+    max-width: 100%;                 /* gambar tidak boleh lebih lebar dari induknya */
+    display: block;                  /* hapus celah kecil di bawah gambar */
+  }
+  a {
+    color: inherit;                  /* warna link mengikuti induk */
+    text-decoration: none;           /* hapus garis bawah link */
+  }
+  input, select, button {
+    font: inherit;                   /* form memakai font halaman */
+    color: inherit;
+  }
+}
+
+/* ==== [1] DASAR ==== */
+:root {
+  --hijau: #d9f7a1;
+  --oranye: #ff9f1a;
+  --oranye-tua: #e68a00;             /* oranye saat tombol di-hover */
+  --emas: #f8c53a;
+  --teks: #000000;
+  --teks-isi: #4a4a3d;
+  --abu-tua: #3a4f5c;
+  --mawar: #c88f84;
+  --putih: #ffffff;
+  --miring: -20deg;                  /* kemiringan kapsul; isi 0deg jika foto sudah miring */
+}
+
+html { scroll-behavior: smooth; }    /* scroll halus saat klik link #id */
+
+body {
+  font-family: "Outfit", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--teks);
+  background: var(--hijau);
+}
+
+h1, h2, h3, h4 {
+  color: var(--teks);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* Pembungkus konten: lebar maksimal 1440px dan selalu di tengah */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5.9vw, 85px);   /* 85px pada layar 1440px */
+}
+
+.sorot { color: var(--oranye); }     /* kata yang diberi warna oranye */
+
+.bagian { padding: 64px 0; }         /* jarak atas-bawah setiap bagian */
+
+.judul-bagian { font-size: 30px; }
+
+/* Tombol bulat yang dipakai di beberapa bagian */
+.tombol {
+  display: inline-block;
+  padding: 9px 26px;
+  border: 2.5px solid var(--oranye);
+  border-radius: 999px;
+  background: var(--oranye);
+  color: var(--putih);
+  font-weight: 600;
+  font-size: 15px;
+}
+.tombol:hover {
+  background: var(--oranye-tua);
+  border-color: var(--oranye-tua);
+}
+.tombol-garis {
+  background: transparent;
+  color: var(--teks);
+}
+.tombol-garis:hover {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: var(--putih);
+}
+
+/* Link "Selengkapnya →" */
+.tautan {
+  color: var(--teks);
+  font-weight: 600;
+  font-size: 15px;
+}
+.tautan span {
+  display: inline-block;
+  color: var(--oranye);              /* hanya panahnya yang oranye */
+}
+.tautan:hover span { transform: translateX(4px); }   /* panah bergeser saat hover */
+
+/* Foto bersudut bulat */
+.foto {
+  width: 100%;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .judul-bagian { font-size: 36px; }
+}
+@media (min-width: 1024px) {
+  .bagian { padding: 96px 0; }
+  .judul-bagian { font-size: 40px; }
+}
+
+/* ==== [A] HEADER & MENU ==== */
+.navbar {
+  position: sticky;                  /* menempel di atas saat di-scroll */
+  top: 0;
+  z-index: 100;                      /* selalu di depan elemen lain */
+  padding-block: 20px;
+  background: var(--hijau);
+}
+
+.navbar-isi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;    /* logo di kiri, menu / ☰ di kanan */
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Checkbox disembunyikan; yang diklik pengguna adalah label ☰ */
+#toggle-menu { display: none; }
+
+.hamburger {
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Ponsel: menu tersembunyi, muncul saat checkbox dicentang */
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 16px clamp(20px, 5.9vw, 85px);
+  background: var(--hijau);
+}
+
+#toggle-menu:checked ~ .menu { display: block; }   /* checkbox dicentang -> menu tampil */
+
+.menu-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.menu-link a:not(.tombol):hover { color: var(--oranye); }
+
+/* Tombol "Recipe's" di menu: versi ramping dari .tombol-garis */
+.menu-link .tombol {
+  padding: 0 0.55em;
+  border-width: 2.5px;
+  font-size: inherit;
+  line-height: 1.45;
+}
+
+/* ==== [B] HERO ==== */
+.hero {
+  padding-block: 24px 56px;
+  overflow-x: clip;                  /* kapsul tidak boleh membuat scroll samping */
+}
+
+.hero-isi {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-teks h1 {
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+  line-height: 1.25;
+  max-width: 8.5em;                  /* judul pecah jadi 3 baris seperti desain */
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  margin-bottom: 16px;
+}
+
+.hero-teks h1 .sorot { color: var(--emas); }
+
+.hero-teks p {
+  max-width: 590px;
+  font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--teks-isi);
+}
+
+/* Kolom pencarian: input berbingkai oranye + tombol bulat terpisah */
+.cari {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: 312px;
+  margin-top: 20px;
+}
+
+.cari-input {
+  flex: 1;
+  min-width: 0;
+  height: 35px;
+  padding-inline: 2.5rem 1rem;
+  border: 2.5px solid var(--oranye);
+  border-radius: 999px;
+  outline: 0;
+  background: var(--putih);
+  font-size: 1rem;
+}
+
+.cari-input::placeholder { color: #bdbdbd; }
+
+.cari-tombol {
+  display: grid;
+  place-items: center;               /* ikon kaca pembesar tepat di tengah */
+  flex: none;                        /* ukuran tetap 35px */
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--oranye);
+  cursor: pointer;
+}
+
+.cari-tombol svg {
+  fill: none;
+  stroke: var(--putih);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.hero-teks .cari-cepat {
+  max-width: none;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--teks);
+}
+
+.cari-cepat a {
+  font-weight: 500;
+  color: #a9a5b8;
+}
+.cari-cepat a:hover { color: var(--oranye); }
+
+/* Gambar kapsul. Ukuran memakai cqw (persen lebar .hero-gambar)
+   supaya seluruh susunan ikut mengecil di layar kecil. */
+.hero-gambar {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 700 / 560;
+  margin-inline: auto;
+}
+
+.kapsul {
+  position: absolute;
+  transform: translate(-50%, -50%);  /* left/top menunjuk titik tengah kapsul */
+}
+
+.kapsul img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+  transform: rotate(var(--miring));  /* hanya foto yang miring, label tetap tegak */
+}
+
+.kapsul-salad    { left: 41.5%; top: 68.2%; width: 18.6cqw; aspect-ratio: 130 / 280; }
+.kapsul-food     { left: 63.5%; top: 52.9%; width: 24.9cqw; aspect-ratio: 174 / 378; }
+.kapsul-icecream { left: 84%;   top: 36.4%; width: 19.6cqw; aspect-ratio: 137 / 297; }
+
+.label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  padding: 0.5em 2.5em;
+  border-radius: 999px;
+  color: var(--putih);
+  font-size: clamp(0.6rem, 2.45cqw, 1.06rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  /* geser dari titik tengah kapsul (--dx, --dy), lalu miringkan (--r) */
+  transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--r, 0deg));
+}
+
+.label-salad    { --dx: -5.1cqw;  --dy: 19.9cqw;  background: var(--oranye); }
+.label-food     { --dx: 7.9cqw;   --dy: 21.9cqw;  --r: -15deg; background: var(--abu-tua); }
+.label-icecream { --dx: -15.9cqw; --dy: -19.1cqw; background: var(--mawar); z-index: 0; }  /* di belakang foto */
+
+/* ==== TABLET (min-width: 768px) ==== */
+@media (min-width: 768px) {
+  .logo { font-size: 1.3rem; }
+}
+
+/* ==== DESKTOP (min-width: 1024px) ==== */
+@media (min-width: 1024px) {
+  .navbar { padding-block: clamp(28px, 3vw, 44px); }
+
+  .logo,
+  .menu-link { font-size: clamp(1.1rem, 1.5vw, 1.4rem); }
+
+  .hamburger { display: none; }      /* ☰ tidak perlu di desktop */
+
+  .menu {
+    display: block;                  /* menu selalu tampil */
+    position: static;
+    padding: 0;
+    background: transparent;
+  }
+
+  .menu-link {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+
+  .hero { padding-block: 24px 80px; }
+
+  .hero-isi {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .hero-gambar { margin-inline: auto 0; }
+}
+
+/* Tombol panah kategori */
+.kategori-panah {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ff9f1a;
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.kategori-panah:hover {
+    background: #e68a00;
+}
+
+/* MEMBUAT KATEGORI BERJAJAR KE SAMPING */
+
+.kategori-panel {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+.kategori-list {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.kategori-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.kategori-item img {
+    width: 100%;
+    max-width: 110px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.kategori-item h3 {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.kategori-panah {
+    flex-shrink: 0;
+}
+/* ==== [C] KATEGORI MAKANAN ==== */
+
+.kategori {
+    padding: 24px 0 50px;
+}
+
+.kategori-panel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 28px 24px;
+    background: #f9e5ad;
+    border-radius: 24px;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+}
+
+.kategori-list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.kategori-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.kategori-item img {
+    width: 100%;
+    max-width: 110px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.kategori-item h3 {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+    .kategori-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .kategori-panel {
+        padding: 34px 28px;
+    }
+}
